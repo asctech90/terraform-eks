@@ -1,9 +1,11 @@
 
 provider "aws" {
-  region = var.aws_region
+  region = us-east-1
 }
 
-data "aws_availability_zones" "available" {}
+data "aws_availability_zones" "available" {
+state = "available"
+}
 
 locals {
   cluster_name = "arvinder-eks-${random_string.suffix.result}"
@@ -18,7 +20,7 @@ module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "5.7.0"
 
-  name                 = "abhi-eks-vpc"
+  name                 = "arvinder-eks-vpc"
   cidr                 = var.vpc_cidr
   azs                  = data.aws_availability_zones.available.names
   private_subnets      = ["10.0.1.0/24", "10.0.2.0/24"]
